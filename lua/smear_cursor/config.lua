@@ -21,6 +21,7 @@
 --- @field vertical_bar_cursor_insert_mode? boolean
 --- @field smear_replace_mode? boolean
 --- @field smear_terminal_mode? boolean
+--- @field smear_on_mouse? boolean
 --- @field horizontal_bar_cursor_replace_mode? boolean
 --- @field never_draw_over_target? boolean
 --- @field hide_target_hack? boolean
@@ -127,6 +128,9 @@ M.smear_replace_mode = false
 -- Smear cursor in terminal mode.
 -- If the smear goes to the wrong location when enabled, try increasing `delay_after_key`.
 M.smear_terminal_mode = false
+
+-- Smear when the mouse caused the cursor to move.
+M.smear_on_mouse = true
 
 -- Set to `true` if your cursor is a horizontal bar in replace mode.
 M.horizontal_bar_cursor_replace_mode = true

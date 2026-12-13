@@ -12,6 +12,7 @@ local cursor_namespace = vim.api.nvim_create_namespace("smear_cursor")
 
 local EVENT_TRIGGER = nil
 local AFTER_DELAY = 1
+local mouse_event = false
 
 local function move_cursor(trigger, jump)
 	-- Calls to this function must deferred for screen.get_screen_cursor_position() and vim.api.nvim.get_mode() to work
@@ -67,7 +68,7 @@ local function move_cursor_from_event(replace_real_cursor, only_hide_real_cursor
 
 	if replace_real_cursor then animation.replace_real_cursor(only_hide_real_cursor) end
 	vim.defer_fn(function()
-		move_cursor(EVENT_TRIGGER, false)
+		move_cursor(EVENT_TRIGGER, mouse_event and not config.smear_on_mouse)
 	end, 0)
 end
 
@@ -75,7 +76,13 @@ M.move_cursor = function()
 	move_cursor_from_event(true, false)
 end
 
+local function is_mouse_event(key)
+	local name = vim.fn.keytrans(key)
+	return name:find("Mouse") ~= nil or name:find("Drag") ~= nil or name:find("Release") ~= nil
+end
+
 local function on_key(key, typed)
+	mouse_event = is_mouse_event(key)
 	move_cursor_from_event(false)
 end
 
