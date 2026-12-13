@@ -1,5 +1,5 @@
 *smear-cursor.txt*     Neovim plugin to animate the cursor with a smear effect
-                              For NVIM v0.10.2    Last change: 2026 October 04
+                             For NVIM v0.10.2    Last change: 2026 December 13
 
 ==============================================================================
 Table of Contents                             *smear-cursor-table-of-contents*
@@ -162,8 +162,8 @@ respectively). Decreasing them (_e.g._ to `0.65`) will make the smear appear
 more elastic (overshooting target position).
 
 
-  **FIRE HAZARD **
-  Feelfree to experiment with all the configuration options, but be aware that
+  **FIRE HAZARD**
+  Feel free to experiment with all the configuration options, but be aware that
   some combinations may cause your cursor to flicker or even **catch fire**. That
   can happen with the following settings:
   >lua
