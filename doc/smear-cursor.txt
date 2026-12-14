@@ -1,5 +1,5 @@
 *smear-cursor.txt*     Neovim plugin to animate the cursor with a smear effect
-                             For NVIM v0.10.2    Last change: 2026 December 13
+                             For NVIM v0.10.2    Last change: 2026 December 14
 
 ==============================================================================
 Table of Contents                             *smear-cursor-table-of-contents*
